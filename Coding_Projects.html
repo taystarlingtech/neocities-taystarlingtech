@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Coding case studies by Taylor Starling: Awesome Inc virtual tour, timeline page, Sanity CMS work, and more."
+      content="Coding case studies by Taylor Starling: Top 5 web app, Slack integration, Awesome Inc site work, and more."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Coding Projects — Taylor Starling" />
     <meta
       property="og:description"
-      content="Awesome Inc virtual tour, 15-year timeline, Sanity CMS banners, and coding practice examples."
+      content="Top 5 scorecard and Slack app, Awesome Inc timeline and tour, and other coding projects."
     />
     <meta
       property="og:url"
@@ -19,13 +19,13 @@
     />
     <meta
       property="og:image"
-      content="https://taystarlingtech.neocities.org/images/greenflowerstech.jpg"
+      content="https://taystarlingtech.neocities.org/images/top5snip.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>Coding Projects — Taylor Starling</title>
 
-    <link href="/style.css?v=20261119b" rel="stylesheet" type="text/css" media="all" />
+    <link href="/style.css?v=20261201" rel="stylesheet" type="text/css" media="all" />
     <link rel="icon" type="image/png" href="/images/GreenTea.png" />
   </head>
 
@@ -45,6 +45,88 @@
     <main class="main">
       <h1>Coding Projects</h1>
       <p class="tagline">Case studies first, then language practice links.</p>
+
+      <article class="card reveal" id="top-5">
+        <h2>Top 5 scorecard</h2>
+        <p class="stack">
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Supabase</span>
+          <span>AG Grid</span>
+        </p>
+        <p>
+          <strong>Context:</strong> Awesome Inc ran the Top 5 weekday challenge
+          in a Google Sheet. People needed a board they could check off, with
+          scoring, streaks, and roles so only the right person edits a row.
+        </p>
+        <p>
+          <strong>What I did:</strong> Built a Vite + React app with Google
+          sign-in, Postgres behind Supabase (row-level security), pages for
+          My week, Dashboard, Leaderboard, Streaks, and Admin, plus CSV import
+          from the old sheet. Signed-out visitors can read the board; members
+          edit their own tasks.
+        </p>
+        <p>
+          <strong>Outcome:</strong> Live at
+          <a href="https://top5.awesomeinc.org/">top5.awesomeinc.org</a>.
+          Checking all five tasks turns on the Top 5 bonus; the database
+          enforces who can write.
+        </p>
+        <p>
+          <a class="cta" href="https://top5.awesomeinc.org/">Live site</a>
+          <a class="cta cta-secondary" href="https://github.com/ainc/top-5-web-app">Source</a>
+        </p>
+        <figure>
+          <a href="https://top5.awesomeinc.org/">
+            <img
+              src="/images/top5snip.png"
+              alt="Top 5 My week board with Monday through Friday task columns, scoring, and Google sign-in"
+              class="responsive"
+            />
+          </a>
+          <figcaption>
+            My week board — click to open top5.awesomeinc.org.
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="card reveal" id="top5-slack">
+        <h2>Top 5 Slack app</h2>
+        <p class="stack">
+          <span>Python</span>
+          <span>slack-bolt</span>
+          <span>Block Kit</span>
+          <span>Supabase Edge Function</span>
+        </p>
+        <p>
+          <strong>Context:</strong> After the Top 5 web app shipped, the team
+          still lived in Slack. They needed to add and check off Top 5 tasks
+          without leaving the workspace.
+        </p>
+        <p>
+          <strong>What I did:</strong> Built a Python
+          <a href="https://docs.slack.dev/tools/bolt-python/">slack-bolt</a>
+          app with a <code>/top5</code> slash command, an “Add to my Top 5”
+          message shortcut, and an interactive App Home week board (week
+          navigation, checkboxes, and add-task modal). Slack users are matched
+          by verified email to the same Supabase data as the web app through a
+          secured <code>top5-ingest</code> Edge Function.
+        </p>
+        <p>
+          <strong>Outcome:</strong> Teammates can manage Monday–Friday Top 5
+          slots from Slack while the web app remains the shared source of truth
+          for scoring and roles.
+        </p>
+        <p>
+          <a class="cta" href="https://top5.awesomeinc.org/">Related web app</a>
+          <a class="cta cta-secondary" href="https://github.com/ainc/top5-slack-app">Source</a>
+        </p>
+        <p class="artifact-note">
+          Companion to the Top 5 scorecard above. The Slack app repo may be
+          private to the Awesome Inc org; the writeup and live web app show what
+          it connects to.
+        </p>
+      </article>
 
       <article class="card reveal">
         <h2>Awesome Inc workspace virtual tour</h2>
@@ -144,7 +226,9 @@
         <p>
           <strong>What I did:</strong> Added a banner document in Sanity Studio
           and connected it to the Gatsby site so the banner content is edited
-          in the CMS and shown on the public pages.
+          in the CMS and shown on the public pages. Also fixed the 5 Across
+          banner so it is Studio-editable
+          (<a href="https://github.com/ainc/ainc-gatsby-sanity/pull/587">PR #587</a>).
         </p>
         <p>
           <strong>Outcome:</strong> This change is merged and live on the
@@ -173,50 +257,6 @@
             <figcaption>Sanity Studio editor</figcaption>
           </figure>
         </div>
-      </article>
-
-      <article class="card reveal" id="top-5">
-        <h2>Top 5 scorecard</h2>
-        <p class="stack">
-          <span>React</span>
-          <span>TypeScript</span>
-          <span>Supabase</span>
-          <span>AG Grid</span>
-        </p>
-        <p>
-          <strong>Context:</strong> Awesome Inc ran the Top 5 weekday challenge
-          in a Google Sheet. People needed a board they could check off, with
-          scoring, streaks, and roles so only the right person edits a row.
-        </p>
-        <p>
-          <strong>What I did:</strong> Built a Vite + React app with Google
-          sign-in, Postgres behind Supabase (row-level security), pages for
-          My week, Dashboard, Leaderboard, Streaks, and Admin, plus CSV import
-          from the old sheet. Signed-out visitors can read the board; members
-          edit their own tasks.
-        </p>
-        <p>
-          <strong>Outcome:</strong> Live at
-          <a href="https://top5.awesomeinc.org/">top5.awesomeinc.org</a>.
-          Checking all five tasks turns on the Top 5 bonus; the database
-          enforces who can write.
-        </p>
-        <p>
-          <a class="cta" href="https://top5.awesomeinc.org/">Live site</a>
-          <a class="cta cta-secondary" href="https://github.com/ainc/top-5-web-app">Source</a>
-        </p>
-        <figure>
-          <a href="https://top5.awesomeinc.org/">
-            <img
-              src="/images/top5snip.png"
-              alt="Top 5 My week board with Monday through Friday task columns, scoring, and Google sign-in"
-              class="responsive"
-            />
-          </a>
-          <figcaption>
-            My week board — click to open top5.awesomeinc.org.
-          </figcaption>
-        </figure>
       </article>
 
       <article class="card reveal">
@@ -287,6 +327,35 @@
           />
           <figcaption>Weather app UI</figcaption>
         </figure>
+      </article>
+
+      <article class="card reveal" id="privacybot">
+        <h2>PrivacyBot</h2>
+        <p class="stack">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>React</span>
+          <span>Gmail API</span>
+        </p>
+        <p>
+          <strong>Context:</strong> Personal tool to draft CCPA data-broker
+          deletion requests and send them from the user’s own Gmail account.
+        </p>
+        <p>
+          <strong>What I did:</strong> Built a Flask API that loads a broker
+          list and a React form UI. With a Desktop OAuth client configured, it
+          can send mail through the Gmail API; without credentials it still
+          previews who would be contacted.
+        </p>
+        <p>
+          <strong>Outcome:</strong> A local two-process app (API + form) for
+          privacy request workflows without handing Gmail credentials to a
+          third-party SaaS.
+        </p>
+        <p class="artifact-note">
+          Local project under <code>privacybot</code> — add a public GitHub link
+          here if you publish the repo.
+        </p>
       </article>
 
       <article class="card reveal" id="it-health-report">
@@ -361,6 +430,6 @@
         <a href="/Contact.html">Contact</a>
       </p>
     </footer>
-    <script src="/site.js?v=20261119b" defer></script>
+    <script src="/site.js?v=20261201" defer></script>
   </body>
 </html>
