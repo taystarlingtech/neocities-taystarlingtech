@@ -3,14 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
+    <meta name="robots" content="noindex" />
     <title>Page not found — Taylor Starling</title>
-    <link href="/style.css?v=20261119" rel="stylesheet" type="text/css" media="all" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/style.css?v=20261201r2" rel="stylesheet" type="text/css" media="all" />
     <link rel="icon" type="image/png" href="/images/GreenTea.png" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="nav-brand" href="/index.html">Taylor Starling</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a href="/index.html">Home</a>
         <a href="/What_Is_ICT.html">What is ICT?</a>
         <a href="/Coding_Projects.html">Coding Projects</a>
@@ -20,7 +37,7 @@
       </nav>
     </header>
 
-    <main class="main">
+    <main id="main-content" class="main" tabindex="-1">
       <h1>Page not found</h1>
       <p>That URL is not on this site. Try the home page or one of the sections in the menu.</p>
       <p><a class="cta" href="/index.html">Back to home</a></p>
@@ -29,11 +46,11 @@
     <footer class="site-footer">
       <p>
         Taylor Starling ·
-        <a href="https://github.com/taystarlingtech">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/taystarlingtech">LinkedIn</a> ·
+        <a href="https://github.com/taystarlingtech" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/taystarlingtech" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="/Contact.html">Contact</a>
       </p>
     </footer>
-    <script src="/site.js?v=20261119" defer></script>
+    <script src="/site.js?v=20261201r2" defer></script>
   </body>
 </html>

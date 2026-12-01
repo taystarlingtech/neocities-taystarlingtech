@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
     <meta
       name="description"
       content="A short explanation of Information and Communications Technology (ICT) and how it differs from IT."
     />
+    <link rel="canonical" href="https://taystarlingtech.neocities.org/What_Is_ICT.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="What is ICT? — Taylor Starling" />
     <meta
@@ -19,20 +21,35 @@
     />
     <meta
       property="og:image"
-      content="https://taystarlingtech.neocities.org/images/ICT.png"
+      content="https://taystarlingtech.neocities.org/images/og-ict.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>What is ICT? — Taylor Starling</title>
 
-    <link href="/style.css?v=20261119" rel="stylesheet" type="text/css" media="all" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/style.css?v=20261201r2" rel="stylesheet" type="text/css" media="all" />
     <link rel="icon" type="image/png" href="/images/GreenTea.png" />
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="nav-brand" href="/index.html">Taylor Starling</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a href="/index.html">Home</a>
         <a href="/What_Is_ICT.html" aria-current="page">What is ICT?</a>
         <a href="/Coding_Projects.html">Coding Projects</a>
@@ -42,19 +59,22 @@
       </nav>
     </header>
 
-    <main class="main">
+    <main id="main-content" class="main" tabindex="-1">
       <h1>What is ICT?</h1>
-      <p class="reveal">
+      <p>
         Information and Communications Technology (ICT) is the infrastructure
         and tools that let people create, process, and share information. It
         covers devices, software, networks, communications, cloud services, and
         the policies that keep those systems secure.
       </p>
 
-      <figure class="reveal">
+      <figure>
         <img
-          src="/images/ICT.png"
+          src="/images/ict-diagram.webp"
           alt="Diagram of the components of ICT"
+          width="1280"
+          height="828"
+          decoding="async"
           class="responsive"
         />
       </figure>
@@ -86,11 +106,11 @@
     <footer class="site-footer">
       <p>
         Taylor Starling ·
-        <a href="https://github.com/taystarlingtech">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/taystarlingtech">LinkedIn</a> ·
+        <a href="https://github.com/taystarlingtech" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/taystarlingtech" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="/Contact.html">Contact</a>
       </p>
     </footer>
-    <script src="/site.js?v=20261119" defer></script>
+    <script src="/site.js?v=20261201r2" defer></script>
   </body>
 </html>

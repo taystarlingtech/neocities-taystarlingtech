@@ -3,6 +3,33 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function setupMobileNav() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.querySelector(".site-nav");
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      nav.classList.toggle("is-open", !expanded);
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        toggle.setAttribute("aria-expanded", "false");
+        nav.classList.remove("is-open");
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        toggle.setAttribute("aria-expanded", "false");
+        nav.classList.remove("is-open");
+        toggle.focus();
+      }
+    });
+  }
+
   function revealOnScroll() {
     var nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
@@ -23,37 +50,11 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
 
     nodes.forEach(function (node) {
       observer.observe(node);
-    });
-  }
-
-  function makeFeatureCardsClickable() {
-    document.querySelectorAll(".feature-card").forEach(function (card) {
-      var link = card.querySelector("h3 a");
-      if (!link) return;
-
-      card.addEventListener("click", function (event) {
-        if (event.target.closest("a")) return;
-        window.location.href = link.href;
-      });
-
-      card.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          window.location.href = link.href;
-        }
-      });
-
-      if (!card.hasAttribute("tabindex")) {
-        card.setAttribute("tabindex", "0");
-      }
-      if (!card.hasAttribute("role")) {
-        card.setAttribute("role", "link");
-      }
     });
   }
 
@@ -72,6 +73,20 @@
       } catch (err) {
         /* ignore invalid URLs */
       }
+    });
+  }
+
+  function hydrateProtectedEmail() {
+    document.querySelectorAll("[data-email-user][data-email-domain]").forEach(function (el) {
+      var user = el.getAttribute("data-email-user");
+      var domain = el.getAttribute("data-email-domain");
+      if (!user || !domain) return;
+      var addr = user + "@" + domain;
+      var link = document.createElement("a");
+      link.href = "mailto:" + addr;
+      link.textContent = addr;
+      el.textContent = "";
+      el.appendChild(link);
     });
   }
 
@@ -100,9 +115,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    setupMobileNav();
     revealOnScroll();
-    makeFeatureCardsClickable();
     markExternalLinks();
+    hydrateProtectedEmail();
     setupClickToPlayEmbeds();
   });
 })();

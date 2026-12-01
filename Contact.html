@@ -3,15 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
     <meta
       name="description"
       content="Contact Taylor Starling via LinkedIn, GitHub, or email."
     />
+    <link rel="canonical" href="https://taystarlingtech.neocities.org/Contact.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Contact — Taylor Starling" />
     <meta
       property="og:description"
-      content="LinkedIn, GitHub, email, and phone for Taylor Starling."
+      content="LinkedIn, GitHub, and email for Taylor Starling."
     />
     <meta
       property="og:url"
@@ -25,14 +27,29 @@
 
     <title>Contact — Taylor Starling</title>
 
-    <link href="/style.css?v=20261119" rel="stylesheet" type="text/css" media="all" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/style.css?v=20261201r2" rel="stylesheet" type="text/css" media="all" />
     <link rel="icon" type="image/png" href="/images/GreenTea.png" />
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="nav-brand" href="/index.html">Taylor Starling</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a href="/index.html">Home</a>
         <a href="/What_Is_ICT.html">What is ICT?</a>
         <a href="/Coding_Projects.html">Coding Projects</a>
@@ -42,27 +59,27 @@
       </nav>
     </header>
 
-    <main class="main">
+    <main id="main-content" class="main" tabindex="-1">
       <h1>Contact</h1>
       <p class="tagline">Happy to talk about roles, projects, or IT work.</p>
-      <p>Best ways to reach me (also listed on my résumé):</p>
+      <p>Best ways to reach me:</p>
 
-      <ul class="contact-list reveal">
+      <ul class="contact-list">
         <li>
           <span class="contact-label">LinkedIn</span>
-          <a href="https://www.linkedin.com/in/taystarlingtech">linkedin.com/in/taystarlingtech</a>
+          <a href="https://www.linkedin.com/in/taystarlingtech" target="_blank" rel="noopener noreferrer">linkedin.com/in/taystarlingtech</a>
         </li>
         <li>
           <span class="contact-label">GitHub</span>
-          <a href="https://github.com/taystarlingtech">github.com/taystarlingtech</a>
+          <a href="https://github.com/taystarlingtech" target="_blank" rel="noopener noreferrer">github.com/taystarlingtech</a>
         </li>
         <li>
           <span class="contact-label">Email</span>
-          <a href="mailto:taystarlingtech@gmail.com">taystarlingtech@gmail.com</a>
+          <span data-email-user="taystarlingtech" data-email-domain="gmail.com">taystarlingtech [at] gmail [dot] com</span>
         </li>
         <li>
           <span class="contact-label">Phone</span>
-          <a href="tel:+18598130049">859-813-0049</a>
+          <span>Listed on my résumé, or available upon request via email or LinkedIn.</span>
         </li>
       </ul>
     </main>
@@ -70,11 +87,11 @@
     <footer class="site-footer">
       <p>
         Taylor Starling ·
-        <a href="https://github.com/taystarlingtech">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/taystarlingtech">LinkedIn</a> ·
+        <a href="https://github.com/taystarlingtech" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/taystarlingtech" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="/Contact.html">Contact</a>
       </p>
     </footer>
-    <script src="/site.js?v=20261119" defer></script>
+    <script src="/site.js?v=20261201r2" defer></script>
   </body>
 </html>

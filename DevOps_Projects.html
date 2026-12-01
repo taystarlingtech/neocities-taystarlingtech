@@ -3,15 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
     <meta
       name="description"
-      content="DevOps projects by Taylor Starling: Jenkins, Terraform, AWS VPC, VPN, Prometheus, Fargate, and GitHub Actions OIDC."
+      content="DevOps labs and automation by Taylor Starling: Jenkins, Terraform, AWS VPC, VPN, Prometheus, Fargate, and GitHub Actions deployment."
     />
+    <link rel="canonical" href="https://taystarlingtech.neocities.org/DevOps_Projects.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="DevOps Projects — Taylor Starling" />
     <meta
       property="og:description"
-      content="Hands-on AWS, CI/CD, and infrastructure projects: Jenkins, Terraform, VPC, VPN, Prometheus, and GitHub Actions."
+      content="Hands-on AWS, CI/CD, and infrastructure labs: Jenkins, Terraform, VPC, VPN, Prometheus, and GitHub Actions."
     />
     <meta
       property="og:url"
@@ -25,14 +27,29 @@
 
     <title>DevOps Projects — Taylor Starling</title>
 
-    <link href="/style.css?v=20261119" rel="stylesheet" type="text/css" media="all" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/style.css?v=20261201r2" rel="stylesheet" type="text/css" media="all" />
     <link rel="icon" type="image/png" href="/images/GreenTea.png" />
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="nav-brand" href="/index.html">Taylor Starling</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a href="/index.html">Home</a>
         <a href="/What_Is_ICT.html">What is ICT?</a>
         <a href="/Coding_Projects.html">Coding Projects</a>
@@ -42,18 +59,20 @@
       </nav>
     </header>
 
-    <main class="main">
-      <h1>DevOps Projects</h1>
+    <main id="main-content" class="main" tabindex="-1">
+      <h1 id="top">DevOps Projects</h1>
       <p class="tagline">Jenkins, Terraform, AWS networking, observability, and CI/CD.</p>
 
       <p>
-        Numbered hands-on projects covering CI/CD, infrastructure as code, AWS
-        networking, VPN, observability, and container platforms. Each tile lists
-        the tools, what gets provisioned, and links to source plus a walkthrough.
+        Hands-on AWS and CI/CD labs I worked through using the
+        <a href="https://github.com/techiescamp/devops-projects" target="_blank" rel="noopener noreferrer">techiescamp/devops-projects</a>
+        curriculum and DevOpsCube guides, alongside live automation such as this site’s
+        <a href="https://github.com/taystarlingtech/neocities-taystarlingtech/blob/main/.github/workflows/deploy-neocities.yml" target="_blank" rel="noopener noreferrer">GitHub Actions Neocities deployment workflow</a>.
+        Each tile lists the stack, architecture, and links to the reference lab repo and walkthrough.
       </p>
 
       <div class="tile-grid">
-        <article class="card tile-card reveal">
+        <article class="card tile-card" id="jenkins-ha">
           <p class="tile-num">01</p>
           <h2>Jenkins HA on AWS</h2>
           <p class="stack">
@@ -67,12 +86,12 @@
             and an autoscaling group.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/01-jenkins-setup">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/jenkins-autoscaling-setup/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/01-jenkins-setup" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/jenkins-autoscaling-setup/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card" id="consul">
           <p class="tile-num">02</p>
           <h2>Consul service discovery</h2>
           <p class="stack">
@@ -86,12 +105,12 @@
             the instances with Terraform and Ansible.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/02-consul-sevice-discovery">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/service-discovery-example/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/02-consul-sevice-discovery" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/service-discovery-example/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="scalable-java-aws">
           <p class="tile-num">03</p>
           <h2>Scalable Java app on AWS</h2>
           <p class="stack">
@@ -105,12 +124,12 @@
             MySQL RDS — Spring PetClinic as the app.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/03-scalable-java-app">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/deploy-java-applications-aws-autoscaling/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/03-scalable-java-app" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/deploy-java-applications-aws-autoscaling/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="prometheus-stack">
           <p class="tile-num">04</p>
           <h2>Prometheus stack</h2>
           <p class="stack">
@@ -124,12 +143,12 @@
             and related exporters.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/04-prometheus-observability-stack">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/setup-prometheus-using-docker/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/04-prometheus-observability-stack" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/setup-prometheus-using-docker/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="aws-vpc-terraform">
           <p class="tile-num">05</p>
           <h2>AWS VPC design &amp; Terraform</h2>
           <p class="stack">
@@ -143,12 +162,12 @@
             automate it with Terraform modules.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/05-aws-vpc-design-and-automation">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/aws-vpc-design/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/05-aws-vpc-design-and-automation" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/aws-vpc-design/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="aws-client-vpn">
           <p class="tile-num">06</p>
           <h2>AWS Client VPN</h2>
           <p class="stack">
@@ -161,12 +180,12 @@
             EasyRSA.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/06-aws-client-vpn-setup">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/aws-client-vpn/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/06-aws-client-vpn-setup" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/aws-client-vpn/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="pritunl-vpn">
           <p class="tile-num">07</p>
           <h2>Pritunl VPN</h2>
           <p class="stack">
@@ -179,12 +198,12 @@
             client.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/07-pritunl-vpn-setup">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/setup-pritunl-vpn-on-ec2/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/07-pritunl-vpn-setup" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/setup-pritunl-vpn-on-ec2/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="fargate-deployment">
           <p class="tile-num">08</p>
           <h2>Fargate app deployment</h2>
           <p class="stack">
@@ -198,11 +217,11 @@
             Helm.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/08-fargate-app-deployment">Source</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/08-fargate-app-deployment" target="_blank" rel="noopener noreferrer">Lab repo</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="github-actions-oidc">
           <p class="tile-num">09</p>
           <h2>GitHub Actions OIDC → AWS</h2>
           <p class="stack">
@@ -215,12 +234,12 @@
             access keys.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/09-github-action-oidc-aws">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/github-actions-oidc-aws/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/09-github-action-oidc-aws" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/github-actions-oidc-aws/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
 
-        <article class="card tile-card reveal">
+        <article class="card tile-card reveal" id="route53-private-zone">
           <p class="tile-num">10</p>
           <h2>Route 53 private hosted zone</h2>
           <p class="stack">
@@ -233,33 +252,35 @@
             zone.
           </p>
           <p>
-            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/10-route53-private-hosted-zone">Source</a>
-            <a class="cta cta-secondary" href="https://devopscube.com/route53-private-hosted-zone/">Walkthrough</a>
+            <a class="cta" href="https://github.com/techiescamp/devops-projects/tree/main/10-route53-private-hosted-zone" target="_blank" rel="noopener noreferrer">Lab repo</a>
+            <a class="cta cta-secondary" href="https://devopscube.com/route53-private-hosted-zone/" target="_blank" rel="noopener noreferrer">Walkthrough</a>
           </p>
         </article>
       </div>
 
-      <h2>Also in the repo</h2>
+      <h2>Also in the reference repo</h2>
       <ul class="project-list">
         <li>
-          <a href="https://github.com/techiescamp/devops-projects/tree/main/generic-infra-code">generic-infra-code</a>
-          — shared Terraform and Ansible snippets used across these projects.
+          <a href="https://github.com/techiescamp/devops-projects/tree/main/generic-infra-code" target="_blank" rel="noopener noreferrer">generic-infra-code</a>
+          — shared Terraform and Ansible snippets used across these labs.
         </li>
         <li>
-          <a href="https://github.com/techiescamp/devops-projects/tree/main/platform-tools">platform-tools</a>
-          — supporting bits such as AWS AMI notes.
+          <a href="https://github.com/techiescamp/devops-projects/tree/main/platform-tools" target="_blank" rel="noopener noreferrer">platform-tools</a>
+          — supporting notes such as AWS AMI setup.
         </li>
       </ul>
+
+      <a class="back-to-top" href="#top">Back to top</a>
     </main>
 
     <footer class="site-footer">
       <p>
         Taylor Starling ·
-        <a href="https://github.com/taystarlingtech">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/taystarlingtech">LinkedIn</a> ·
+        <a href="https://github.com/taystarlingtech" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/taystarlingtech" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="/Contact.html">Contact</a>
       </p>
     </footer>
-    <script src="/site.js?v=20261119" defer></script>
+    <script src="/site.js?v=20261201r2" defer></script>
   </body>
 </html>

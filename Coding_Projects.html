@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
     <meta
       name="description"
       content="Coding case studies by Taylor Starling: Top 5 web app, Slack integration, Awesome Inc site work, and more."
     />
+    <link rel="canonical" href="https://taystarlingtech.neocities.org/Coding_Projects.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Coding Projects — Taylor Starling" />
     <meta
@@ -19,20 +21,35 @@
     />
     <meta
       property="og:image"
-      content="https://taystarlingtech.neocities.org/images/top5snip.png"
+      content="https://taystarlingtech.neocities.org/images/og-top5.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>Coding Projects — Taylor Starling</title>
 
-    <link href="/style.css?v=20261201" rel="stylesheet" type="text/css" media="all" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/style.css?v=20261201r2" rel="stylesheet" type="text/css" media="all" />
     <link rel="icon" type="image/png" href="/images/GreenTea.png" />
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="nav-brand" href="/index.html">Taylor Starling</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a href="/index.html">Home</a>
         <a href="/What_Is_ICT.html">What is ICT?</a>
         <a href="/Coding_Projects.html" aria-current="page">Coding Projects</a>
@@ -42,11 +59,25 @@
       </nav>
     </header>
 
-    <main class="main">
-      <h1>Coding Projects</h1>
+    <main id="main-content" class="main" tabindex="-1">
+      <h1 id="top">Coding Projects</h1>
       <p class="tagline">Case studies first, then language practice links.</p>
 
-      <article class="card reveal" id="top-5">
+      <nav aria-label="On this page">
+        <ul class="jump-links">
+          <li><a href="#top-5">Top 5 scorecard</a></li>
+          <li><a href="#top5-slack">Top 5 Slack app</a></li>
+          <li><a href="#virtual-tour">Virtual tour</a></li>
+          <li><a href="#ainc-timeline">15-year timeline</a></li>
+          <li><a href="#editable-banner">Editable banner</a></li>
+          <li><a href="#visual-novel">Visual novel</a></li>
+          <li><a href="#weather-app">Weather app</a></li>
+          <li><a href="#it-health-report">IT health report</a></li>
+          <li><a href="#also-practiced">Also practiced</a></li>
+        </ul>
+      </nav>
+
+      <article class="card" id="top-5">
         <h2>Top 5 scorecard</h2>
         <p class="stack">
           <span>React</span>
@@ -68,19 +99,23 @@
         </p>
         <p>
           <strong>Outcome:</strong> Live at
-          <a href="https://top5.awesomeinc.org/">top5.awesomeinc.org</a>.
+          <a href="https://top5.awesomeinc.org/" target="_blank" rel="noopener noreferrer">top5.awesomeinc.org</a>.
           Checking all five tasks turns on the Top 5 bonus; the database
           enforces who can write.
         </p>
         <p>
-          <a class="cta" href="https://top5.awesomeinc.org/">Live site</a>
-          <a class="cta cta-secondary" href="https://github.com/ainc/top-5-web-app">Source</a>
+          <a class="cta" href="https://top5.awesomeinc.org/" target="_blank" rel="noopener noreferrer">Live site</a>
+          <a class="cta cta-secondary" href="https://github.com/ainc/top-5-web-app" target="_blank" rel="noopener noreferrer">Source</a>
         </p>
         <figure>
-          <a href="https://top5.awesomeinc.org/">
+          <a href="https://top5.awesomeinc.org/" target="_blank" rel="noopener noreferrer">
             <img
-              src="/images/top5snip.png"
+              src="/images/top5-scorecard.webp"
               alt="Top 5 My week board with Monday through Friday task columns, scoring, and Google sign-in"
+              width="1280"
+              height="560"
+              decoding="async"
+              fetchpriority="high"
               class="responsive"
             />
           </a>
@@ -105,7 +140,7 @@
         </p>
         <p>
           <strong>What I did:</strong> Built a Python
-          <a href="https://docs.slack.dev/tools/bolt-python/">slack-bolt</a>
+          <a href="https://docs.slack.dev/tools/bolt-python/" target="_blank" rel="noopener noreferrer">slack-bolt</a>
           app with a <code>/top5</code> slash command, an “Add to my Top 5”
           message shortcut, and an interactive App Home week board (week
           navigation, checkboxes, and add-task modal). Slack users are matched
@@ -118,25 +153,27 @@
           for scoring and roles.
         </p>
         <p>
-          <a class="cta" href="https://top5.awesomeinc.org/">Related web app</a>
-          <a class="cta cta-secondary" href="https://github.com/ainc/top5-slack-app">Source</a>
+          <a class="cta" href="https://top5.awesomeinc.org/" target="_blank" rel="noopener noreferrer">Related web app</a>
         </p>
         <figure>
           <img
-            src="/images/top5_slack_app.png"
+            src="/images/top5-slack-app.webp"
             alt="Top 5 Slack App Home week board with Monday through Friday task slots"
+            width="885"
+            height="820"
+            loading="lazy"
+            decoding="async"
             class="responsive"
           />
           <figcaption>Slack App Home — weekly Top 5 board</figcaption>
         </figure>
         <p class="artifact-note">
-          Companion to the Top 5 scorecard above. The Slack app repo may be
-          private to the Awesome Inc org; the writeup and live web app show what
-          it connects to.
+          Private org repository (`ainc/top5-slack-app`) — architecture,
+          slash command workflow, and App Home screenshot documented above.
         </p>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" id="virtual-tour">
         <h2>Awesome Inc workspace virtual tour</h2>
         <p class="stack">
           <span>Pannellum</span>
@@ -161,15 +198,19 @@
           site for integration.
         </p>
         <p>
-          <a class="cta" href="https://pannellum-test--ainc-gatsby-sanity.netlify.app/workspace/tour/">Live demo</a>
-          <a class="cta cta-secondary" href="https://github.com/ainc/ainc-gatsby-sanity/pull/579">Pull request</a>
+          <a class="cta" href="https://pannellum-test--ainc-gatsby-sanity.netlify.app/workspace/tour/" target="_blank" rel="noopener noreferrer">Live demo</a>
+          <a class="cta cta-secondary" href="https://github.com/ainc/ainc-gatsby-sanity/pull/579" target="_blank" rel="noopener noreferrer">Pull request</a>
         </p>
 
         <figure>
-          <a href="https://pannellum-test--ainc-gatsby-sanity.netlify.app/workspace/tour/">
+          <a href="https://pannellum-test--ainc-gatsby-sanity.netlify.app/workspace/tour/" target="_blank" rel="noopener noreferrer">
             <img
-              src="/images/ainc_Pannellum_screenshot.png"
+              src="/images/ainc-pannellum-tour.webp"
               alt="Screenshot of the Awesome Inc workspace virtual tour built with Pannellum"
+              width="1280"
+              height="844"
+              loading="lazy"
+              decoding="async"
               class="responsive"
             />
           </a>
@@ -199,17 +240,21 @@
         </p>
         <p>
           <strong>Outcome:</strong> Merged and live on the public site at
-          <a href="https://awesomeinc.org/timeline/">awesomeinc.org/timeline</a>.
+          <a href="https://awesomeinc.org/timeline/" target="_blank" rel="noopener noreferrer">awesomeinc.org/timeline</a>.
         </p>
         <p>
-          <a class="cta" href="https://awesomeinc.org/timeline/">Live site</a>
-          <a class="cta cta-secondary" href="https://github.com/ainc/ainc-gatsby-sanity/pull/580">Pull request</a>
+          <a class="cta" href="https://awesomeinc.org/timeline/" target="_blank" rel="noopener noreferrer">Live site</a>
+          <a class="cta cta-secondary" href="https://github.com/ainc/ainc-gatsby-sanity/pull/580" target="_blank" rel="noopener noreferrer">Pull request</a>
         </p>
         <figure>
-          <a href="https://awesomeinc.org/timeline/">
+          <a href="https://awesomeinc.org/timeline/" target="_blank" rel="noopener noreferrer">
             <img
-              src="/images/timelinesnip.png"
+              src="/images/ainc-timeline.webp"
               alt="Key Milestones on the live Awesome Inc timeline, showing APAX Software Founded in 2007"
+              width="1280"
+              height="581"
+              loading="lazy"
+              decoding="async"
               class="responsive"
             />
           </a>
@@ -219,7 +264,7 @@
         </figure>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" id="editable-banner">
         <h2>Editable site banner (Sanity Studio)</h2>
         <p class="stack">
           <span>Sanity CMS</span>
@@ -236,7 +281,7 @@
           and connected it to the Gatsby site so the banner content is edited
           in the CMS and shown on the public pages. Also fixed the 5 Across
           banner so it is Studio-editable
-          (<a href="https://github.com/ainc/ainc-gatsby-sanity/pull/587">PR #587</a>).
+          (<a href="https://github.com/ainc/ainc-gatsby-sanity/pull/587" target="_blank" rel="noopener noreferrer">PR #587</a>).
         </p>
         <p>
           <strong>Outcome:</strong> This change is merged and live on the
@@ -244,22 +289,30 @@
           below show the public banner and the editor fields.
         </p>
         <p>
-          <a class="cta" href="https://www.awesomeinc.org/">Live site</a>
-          <a class="cta cta-secondary" href="https://github.com/ainc/ainc-gatsby-sanity/pull/586">Pull request</a>
+          <a class="cta" href="https://www.awesomeinc.org/" target="_blank" rel="noopener noreferrer">Live site</a>
+          <a class="cta cta-secondary" href="https://github.com/ainc/ainc-gatsby-sanity/pull/586" target="_blank" rel="noopener noreferrer">Pull request</a>
         </p>
         <div class="gallery">
           <figure>
             <img
-              src="/images/BannerSnip.png"
+              src="/images/banner-snip.webp"
               alt="Header banner on the Awesome Inc website"
+              width="528"
+              height="128"
+              loading="lazy"
+              decoding="async"
               class="responsive"
             />
             <figcaption>Public banner</figcaption>
           </figure>
           <figure>
             <img
-              src="/images/studioCMSBanner.png"
+              src="/images/studio-cms-banner.webp"
               alt="Sanity Studio fields used to edit the site banner"
+              width="1280"
+              height="668"
+              loading="lazy"
+              decoding="async"
               class="responsive"
             />
             <figcaption>Sanity Studio editor</figcaption>
@@ -267,7 +320,7 @@
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" id="visual-novel">
         <h2>A Midsummer Night’s Dream</h2>
         <p class="stack">
           <span>Ren’Py</span>
@@ -287,8 +340,8 @@
           for review.
         </p>
         <p>
-          <a class="cta" href="https://github.com/taystarlingtech/A-Midsummer-Nights-Dream">Source</a>
-          <a class="cta cta-secondary" href="https://itch.io/embed-upload/17731059?color=333333">Play embed</a>
+          <a class="cta" href="https://github.com/taystarlingtech/A-Midsummer-Nights-Dream" target="_blank" rel="noopener noreferrer">Source</a>
+          <a class="cta cta-secondary" href="https://itch.io/embed-upload/17731059?color=333333" target="_blank" rel="noopener noreferrer">Play embed</a>
         </p>
 
         <div
@@ -303,7 +356,7 @@
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" id="weather-app">
         <h2>Weather app</h2>
         <p class="stack">
           <span>HTML</span>
@@ -324,13 +377,17 @@
           the browser.
         </p>
         <p>
-          <a class="cta" href="https://taystarlingtech.github.io/Awesome-Inc-FIO-Project/">Live demo</a>
-          <a class="cta cta-secondary" href="https://github.com/taystarlingtech/Awesome-Inc-FIO-Project">Source</a>
+          <a class="cta" href="https://taystarlingtech.github.io/Awesome-Inc-FIO-Project/" target="_blank" rel="noopener noreferrer">Live demo</a>
+          <a class="cta cta-secondary" href="https://github.com/taystarlingtech/Awesome-Inc-FIO-Project" target="_blank" rel="noopener noreferrer">Source</a>
         </p>
         <figure>
           <img
-            src="/images/FIO_App_Snap.png"
+            src="/images/weather-app.webp"
             alt="Screenshot of the weather app interface"
+            width="1280"
+            height="1036"
+            loading="lazy"
+            decoding="async"
             class="responsive"
           />
           <figcaption>Weather app UI</figcaption>
@@ -339,7 +396,7 @@
 
       <article class="card reveal" id="it-health-report">
         <h2>
-          <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Powershell/Local%20IT%20Health%20Report">Local IT health report</a>
+          <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Powershell/Local%20IT%20Health%20Report" target="_blank" rel="noopener noreferrer">Local IT health report</a>
         </h2>
         <p class="stack">
           <span>PowerShell</span>
@@ -364,51 +421,53 @@
           stay in the same folder as environment-specific jobs.
         </p>
         <p>
-          <a class="cta" href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Powershell/Local%20IT%20Health%20Report">Source</a>
+          <a class="cta" href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Powershell/Local%20IT%20Health%20Report" target="_blank" rel="noopener noreferrer">Source</a>
         </p>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" id="also-practiced">
         <h2>
-          <a href="https://github.com/taystarlingtech/Coding-Practice-Examples">
+          <a href="https://github.com/taystarlingtech/Coding-Practice-Examples" target="_blank" rel="noopener noreferrer">
             Also practiced
           </a>
         </h2>
         <p>Smaller language and tooling exercises (not full case studies).</p>
         <ul class="project-list">
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/HTML">HTML</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/HTML" target="_blank" rel="noopener noreferrer">HTML</a>
           </li>
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Javascript/">JavaScript</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Javascript/" target="_blank" rel="noopener noreferrer">JavaScript</a>
           </li>
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Node%20JS">Node.js</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Node%20JS" target="_blank" rel="noopener noreferrer">Node.js</a>
           </li>
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Powershell">PowerShell</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Powershell" target="_blank" rel="noopener noreferrer">PowerShell</a>
           </li>
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Python">Python</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Python" target="_blank" rel="noopener noreferrer">Python</a>
           </li>
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Ruby">Ruby</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/Ruby" target="_blank" rel="noopener noreferrer">Ruby</a>
           </li>
           <li>
-            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/SQL">SQL</a>
+            <a href="https://github.com/taystarlingtech/Coding-Practice-Examples/tree/main/SQL" target="_blank" rel="noopener noreferrer">SQL</a>
           </li>
         </ul>
       </article>
+
+      <a class="back-to-top" href="#top">Back to top</a>
     </main>
 
     <footer class="site-footer">
       <p>
         Taylor Starling ·
-        <a href="https://github.com/taystarlingtech">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/taystarlingtech">LinkedIn</a> ·
+        <a href="https://github.com/taystarlingtech" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/taystarlingtech" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="/Contact.html">Contact</a>
       </p>
     </footer>
-    <script src="/site.js?v=20261201" defer></script>
+    <script src="/site.js?v=20261201r2" defer></script>
   </body>
 </html>
