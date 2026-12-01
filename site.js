@@ -90,6 +90,21 @@
     });
   }
 
+  function hydrateProtectedPhone() {
+    document.querySelectorAll("[data-phone-parts]").forEach(function (el) {
+      var raw = el.getAttribute("data-phone-parts");
+      if (!raw) return;
+      var digits = raw.replace(/\D/g, "");
+      if (digits.length !== 10) return;
+      var formatted = digits.slice(0, 3) + "-" + digits.slice(3, 6) + "-" + digits.slice(6);
+      var link = document.createElement("a");
+      link.href = "tel:+1" + digits;
+      link.textContent = formatted;
+      el.textContent = "";
+      el.appendChild(link);
+    });
+  }
+
   function setupClickToPlayEmbeds() {
     document.querySelectorAll(".game-container[data-embed-src]").forEach(function (container) {
       var button = container.querySelector(".game-play-btn");
@@ -119,6 +134,7 @@
     revealOnScroll();
     markExternalLinks();
     hydrateProtectedEmail();
+    hydrateProtectedPhone();
     setupClickToPlayEmbeds();
   });
 })();
